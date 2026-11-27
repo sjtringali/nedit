@@ -2,6 +2,8 @@ Summary: A GUI text editor for systems with X
 Name: nedit
 Version: 5.8.1
 Release: 1%{?dist}
+# The dist-git 'sources' file is not kept upstream; generate it with
+# 'fedpkg new-sources nedit-%{version}-src.tar.gz' from the released tarball.
 Source: http://sourceforge.net/projects/nedit/files/nedit-source/nedit-%{version}-src.tar.gz
 Source1: nedit.desktop
 Source2: nedit-icon.png
