@@ -40,4 +40,9 @@ jobs:
           echo "${{ secrets.SF_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           git remote add sf ssh://tringali@git.code.sf.net/p/nedit/git
-          git push sf --mirror
+          # Mirror GitHub's branches and tags, not the runner's local refs:
+          # on a tag push there is no local branch, and --mirror would try
+          # to delete every branch on SourceForge.
+          git update-ref -d refs/remotes/origin/HEAD || true
+          git push --force --prune sf \
+            'refs/remotes/origin/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
