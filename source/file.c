@@ -1189,11 +1189,14 @@ static void backupFileName(WindowInfo *window, char *name, size_t len)
 #else
     if (window->filenameSet)
     {
-        sprintf(name, "%s~%s", window->path, window->filename);
+        /* Don't back up to a truncated (wrong) file name */
+        if (snprintf(name, len, "%s~%s", window->path, window->filename)
+                >= (int)len)
+            name[0] = '\0';
     } else
     {
         strcpy(bckname, "~");
-        strncat(bckname, window->filename, MAXPATHLEN - 1);
+        strncat(bckname, window->filename, MAXPATHLEN - 2);
         PrependHome(bckname, name, len);
     }
 #endif /*VMS*/
