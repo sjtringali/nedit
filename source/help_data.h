@@ -5748,4 +5748,4 @@ Href H_R [] =
     {NULL,     14799, HELP_PREFERENCES,   "Autoload Files"}
 };
 
-static const char * NEditVersion = "NEdit 5.8.1\nMay 2026\n";
+static const char * NEditVersion = "NEdit 5.8.1\nNovember 2026\n";

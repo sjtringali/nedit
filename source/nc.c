@@ -1005,7 +1005,7 @@ static void copyCommandLineArg(CommandLine *commandLine, const char *arg)
 /* Print version of 'nc' */
 static void printNcVersion(void ) {
    static const char *const ncHelpText = \
-   "nc (NEdit) Version 5.8.1 (May 2026)\n\n\
+   "nc (NEdit) Version 5.8.1 (November 2026)\n\n\
      Built on: %s, %s, %s (%s)\n";
 
     fprintf(stdout, ncHelpText,

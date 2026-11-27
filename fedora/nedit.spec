@@ -6,7 +6,7 @@ Source: http://sourceforge.net/projects/nedit/files/nedit-source/nedit-%{version
 Source1: nedit.desktop
 Source2: nedit-icon.png
 # Append to Fedora's C_OPT_FLAGS and LD_OPT_FLAGS rather than overriding them.
-Patch2: nedit-5.7-makefiles.patch
+Patch2: nedit-5.8-makefiles.patch
 Patch5: nedit-5.7-nc-manfix.patch
 Patch8: nedit-5.5-scroll.patch
 URL: http://sourceforge.net/projects/nedit/
@@ -66,6 +66,10 @@ desktop-file-install \
 %{_datadir}/icons/hicolor/
 
 %changelog
+* Fri Nov 27 2026 Scott Tringali <tringali@yahoo.com> - 5.8.1-1
+- Update to 5.8.1
+- Regenerate makefiles patch for 5.8 as nedit-5.8-makefiles.patch
+
 * Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.7-22
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
 

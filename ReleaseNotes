@@ -1,4 +1,4 @@
-          Release Notes for NEdit Version 5.8.1, May 2026
+          Release Notes for NEdit Version 5.8.1, November 2026
 
 
 This file contains last minute notes to users about the release, which are not
@@ -13,15 +13,25 @@ about updating macros and font settings in your .nedit file.
 
 Changes in 5.8.1
 
-  - Folded in patches from downstream distributions (macOS Ports, FreeBSD,
-    OpenBSD, NetBSD) covering platform makefile fixes and portability
-    improvements.
+  - Folded in patches from downstream distributions (Fedora, Gentoo,
+    macOS Ports, FreeBSD, OpenBSD, NetBSD) covering platform makefile
+    fixes and portability improvements.  This includes the secure
+    temporary file for printing (mkstemp), the default visual fix, and
+    honoring LDFLAGS when linking.
 
-  - Fixed compiler warnings to avoid buffer overlflows, and cleaned up
-    cast warnings.
+  - The Fedora and Debian packaging in the source tree has been updated
+    for 5.8.1.
+
+  - Fixed compiler warnings to avoid buffer overflows, and cleaned up
+    cast and const warnings.  Replaced the obsolete caddr_t type.
 
   - Fixed nedit -V incorrectly reporting <unknown> when a display is
     available.
+
+  - nedit -V and nc -V now report the source branch the binary was
+    built from.
+
+  - Added an .editorconfig file for contributors.
 
 New Features in 5.8
 
