@@ -1,0 +1,21 @@
+Forward-port of Fedora's nedit-5.7-makefiles.patch to NEdit 5.8.
+Use $(C_OPT_FLAGS) and $(LD_OPT_FLAGS) so RPM_OPT_FLAGS reach the build.
+
+diff --git a/makefiles/Makefile.linux b/makefiles/Makefile.linux
+index dc63aa092..8940dbec8 100644
+--- a/makefiles/Makefile.linux
++++ b/makefiles/Makefile.linux
+@@ -17,11 +17,11 @@ AR=ar
+ # To test if the Motif library exports the runtime version
+ # add -DHAVE__XMVERSIONSTRING to CFLAGS
+ #
+-CFLAGS=-O -I/usr/X11R6/include -DUSE_DIRENT -DUSE_LPR_PRINT_CMD -std=c89 -D_XOPEN_SOURCE=500
++CFLAGS= $(C_OPT_FLAGS) -DUSE_DIRENT -DUSE_LPR_PRINT_CMD -std=c89 -D_XOPEN_SOURCE=500
+ 
+ ARFLAGS=-urs
+ 
+-LIBS=-L/usr/X11R6/lib -lXm -lXt -lX11 -lm
++LIBS=$(LD_OPT_FLAGS) -lXm -lXt -lX11 -lm
+ 
+ BRANCH_CFLAGS = -DNEDIT_BRANCH=\"$(shell git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)\"
+ 
