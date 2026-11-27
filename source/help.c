@@ -302,7 +302,7 @@ static void initHelpStyles (Widget parent)
     {
         Pixel fg;
         int   styleIndex;
-        char ** line;
+        const char ** line;
 
         XtVaGetValues(parent, XtNforeground, &fg, NULL);
 
@@ -465,7 +465,7 @@ static char * stitch (
     char  *  styleData, * sdp;    /* resulting style data for text          */
     char     style = STYLE_PLAIN; /* start off each section with this style */
     int      total_size = 0;      /* help text section size                 */
-    char  ** crnt_line;
+    const char ** crnt_line;
 
     /*----------------------------------------------------
     * How many characters are there going to be displayed?

@@ -1246,7 +1246,7 @@ static Widget makeHelpMenuItem(
 
     Widget           parent,
     char            *name,      /* to be assigned to the child widget */
-    char            *label,     /* text to be displayed in menu       */
+    const char      *label,     /* text to be displayed in menu       */
     char             mnemonic,  /* letter in label to be underlined   */
     menuCallbackProc callback,  /* activated when menu item selected  */
     void            *cbArg,     /* passed to activated call back      */
@@ -1255,7 +1255,8 @@ static Widget makeHelpMenuItem(
 )
 {
     Widget menuItem = 
-        createMenuItem( parent, name, label, mnemonic, callback, cbArg, mode );
+        createMenuItem( parent, name, (char *)label, mnemonic, callback,
+                cbArg, mode );
     
     XtVaSetValues( menuItem, XmNuserData, (XtPointer)topic, NULL );
     return menuItem;
